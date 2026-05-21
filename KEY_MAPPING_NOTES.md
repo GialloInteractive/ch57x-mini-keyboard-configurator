@@ -16,7 +16,7 @@ The last example is a short macro sequence: first `Ctrl+C`, then `Ctrl+V`.
 
 ## Restore Defaults
 
-The factory layout you described is:
+The tested keyboard shipped with this default layout:
 
 - key 1: `ctrl-c`
 - key 2: `ctrl-v`
@@ -53,7 +53,8 @@ python .\mini_keyboard_keys.py defaults --dry-run
 
 ## Protocol Choice
 
-The default key protocol is `fe`, matching the CH57x compact protocol:
+The default key protocol is `fe`, matching the compact CH57x key-mapping
+protocol confirmed on the tested `VID_514C / PID_8851` keyboard:
 
 ```text
 03 FE <key> <layer> 01 00 00 00 00 00 <count> <modifiers> <hid-key> ...
@@ -68,7 +69,9 @@ If a write succeeds but the physical key does not change, retry with:
 python .\mini_keyboard_keys.py --protocol fd set 1 ctrl-z
 ```
 
-`fd` is the alternate protocol seen on some 8850/8851-style devices.
+`fd` is an alternate protocol seen on some related 8850/8851-style devices. It
+is included for experiments, but `fe` is the confirmed path for the tested
+keyboard.
 
 ## Supported Shortcut Syntax
 

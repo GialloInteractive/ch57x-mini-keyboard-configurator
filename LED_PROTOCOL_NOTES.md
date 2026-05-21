@@ -2,12 +2,16 @@
 
 ## What changed
 
-The original `MINI KeyBoard.exe` in this folder is an older .NET/WinForms tool.
-It was built for a different CH57x keyboard family:
+During reverse engineering, the vendor configurator bundled with the tested
+keyboard appeared to be an older .NET/WinForms tool built for a different CH57x
+keyboard family. That vendor binary is intentionally not included in this
+repository.
 
-- original vendor id: `0x1189`
-- old LED command style: `03 A1 ...`, `03 B0 ...`, `03 AA ...`
-- old HID interface filter: `mi_01`
+The older tool expected:
+
+- USB vendor id `0x1189`
+- LED command style `03 A1 ...`, `03 B0 ...`, `03 AA ...`
+- HID interface filter `mi_01`
 
 This keyboard presents itself as:
 
@@ -17,9 +21,10 @@ This keyboard presents itself as:
 - HID output report length: 65 bytes
 - report id: `0x03`
 
-Patching the old program to use `0x514C`, `0x8851`, and `mi_00` fixed
-detection, but not configuration. The program could write bytes to Windows,
-while the keyboard ignored them because the protocol was still the old one.
+Changing only the device identifiers was enough for that old tool to detect the
+keyboard, but not enough to configure it. Windows accepted the HID writes, while
+the keyboard ignored them because the command format was still wrong for this
+device.
 
 ## Compact LED command that worked
 

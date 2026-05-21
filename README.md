@@ -100,6 +100,3 @@ confirmed.
 While experimenting, a malformed or unsupported packet may make the keyboard
 stop accepting HID writes until it is unplugged and replugged. The default GUI
 and CLI paths use only the packets confirmed on the tested keyboard.
-
-The original vendor binaries are not part of this project and should not be
-committed to the public repository.

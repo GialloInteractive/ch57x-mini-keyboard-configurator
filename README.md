@@ -4,9 +4,11 @@ Windows tools for configuring a `VID_514C / PID_8851` CH57x-style mini USB
 keyboard.
 
 This project started as a reverse-engineering effort for a small 3-key macro
-keyboard whose vendor software detected the device but did not apply key or LED
-changes. The working protocol is now wrapped in command-line tools and a simple
-graphical interface.
+keyboard whose vendor software did not detect the device at all. After adjusting
+the expected USB identifiers and HID interface, detection worked, but key and
+LED configuration still had no effect because the keyboard used a different
+command protocol. The working protocol is now wrapped in command-line tools and
+a simple graphical interface.
 
 ## Reference Product
 

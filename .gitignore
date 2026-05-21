@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Vendor binaries and extracted ClickOnce files.
+*.application
+*.dll
+*.exe
+*.exe.config
+*.manifest
+*.pdb
+app.publish/
+en-US/
+zh-CN/
+
+# Local notes, captures, and temporary artifacts.
+*.log
+*.pcap
+*.pcapng
+*.zip
+*.7z
+build/
+dist/
+*.egg-info/
+
+# Editor and OS files.
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
